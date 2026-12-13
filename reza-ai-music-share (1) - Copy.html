@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="آهنگ رضا AI | پخش آنلاین و دانلود مستقیم — استودیو رضا AI">
+<meta name="keywords" content="آهنگ رضا AI, رضا AI, استودیو رضا AI, RezaAI Music, دانلود آهنگ">
+<meta name="theme-color" content="#0a0e17">
+<title>آهنگ رضا AI | پخش و دانلود</title>
+<style>
+:root{
+  --bg:#0a0e17; --card:rgba(18,26,40,.9); --line:#2a3548; --text:#eef3fb; --muted:#93a4bd;
+  --cyan:#22d3ee; --green:#10b981; --pink:#f472b6; --gold:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Tahoma,"Segoe UI",system-ui,sans-serif;
+  color:var(--text); min-height:100vh;
+  background:
+    linear-gradient(165deg,rgba(10,14,23,.88),rgba(15,23,42,.9)),
+    url('https://images.unsplash.com/photo-1459749411175-04bf52967743?w=1400&q=80') center/cover fixed;
+}
+.wrap{width:min(640px,calc(100% - 16px));margin:0 auto;padding:12px 0 36px}
+.hero{
+  position:relative;border-radius:20px;overflow:hidden;margin-bottom:14px;
+  border:1px solid var(--line);aspect-ratio:16/10;background:#0b1220;
+}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.8))}
+.hero .txt{position:absolute;right:14px;bottom:14px;left:14px}
+.hero h1{font-size:1.4rem;font-weight:900}
+.hero p{font-size:12px;color:var(--cyan);margin-top:4px}
+.bar{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;
+  padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+}
+.search{flex:1;min-width:140px;background:#0b1220;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);font:inherit;font-size:13px}
+button{
+  background:#0b1220;border:1px solid var(--line);color:var(--text);
+  border-radius:11px;padding:10px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+}
+button.play{background:linear-gradient(90deg,#06b6d4,#6366f1);border:0;color:#fff}
+button.dl{background:linear-gradient(90deg,#059669,#10b981);border:0;color:#fff}
+button:active{transform:scale(.98)}
+.track{
+  display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;
+  padding:12px;margin-bottom:10px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);
+}
+.track.active{border-color:rgba(244,114,182,.5);box-shadow:0 0 0 1px rgba(244,114,182,.2)}
+.poster{width:76px;height:76px;border-radius:12px;overflow:hidden;background:#0b1220}
+.poster img{width:100%;height:100%;object-fit:cover}
+.track h3{font-size:14px;margin-bottom:4px;line-height:1.4}
+.track .sub{font-size:11px;color:var(--muted);margin-bottom:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.player{
+  position:sticky;bottom:8px;padding:12px;border-radius:16px;
+  background:rgba(10,14,23,.95);border:1px solid var(--line);
+  backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.player .now{font-size:13px;font-weight:800;color:var(--gold);margin-bottom:8px}
+audio{width:100%}
+.note{
+  font-size:12px;color:var(--muted);line-height:1.7;margin:12px 0;
+  padding:12px;border-radius:14px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2);
+}
+.note b{color:var(--cyan)}
+.admin{
+  margin-top:16px;padding:12px;border-radius:14px;border:1px dashed var(--line);
+  background:rgba(0,0,0,.25);
+}
+.admin summary{cursor:pointer;font-weight:800;font-size:13px}
+.admin textarea{
+  width:100%;min-height:120px;margin-top:10px;border-radius:10px;padding:10px;
+  background:#0b1220;border:1px solid var(--line);color:var(--text);font:inherit;font-size:12px;direction:ltr;text-align:left;
+}
+.admin .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img id="hero" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=900&q=80" alt="استودیو رضا AI">
+    <div class="ov"></div>
+    <div class="txt">
+      <h1>استودیو رضا AI</h1>
+      <p>آهنگ رضا AI · پخش آنلاین و دانلود مستقیم</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>برای دوستان:</b> همین صفحه را باز کنید، روی <b>پخش</b> بزنید یا <b>دانلود</b> را لمس کنید تا آهنگ روی گوشی ذخیره شود.
+    <br>لینک این صفحه را برایشان بفرستید (واتساپ / تلگرام).
+  </div>
+
+  <div class="bar">
+    <input class="search" id="q" placeholder="جست‌وجوی آهنگ…">
+  </div>
+
+  <div id="list"></div>
+
+  <div class="player">
+    <div class="now" id="now">آهنگی انتخاب نشده</div>
+    <audio id="audio" controls playsinline></audio>
+  </div>
+
+  <!-- بخش فقط برای شما (صاحب سایت) -->
+  <details class="admin">
+    <summary>تنظیمات صاحب سایت (افزودن آهنگ با لینک)</summary>
+    <p class="note" style="margin-top:10px">
+      آهنگ را جایی آپلود کنید که <b>لینک مستقیم MP3</b> بدهد (مثلاً سرور خودتان، یا سرویس فایل).
+      بعد هر خط را این‌طور بنویسید:<br>
+      <code style="color:#fbbf24">نام آهنگ | https://example.com/song.mp3 | https://example.com/cover.jpg</code>
+      <br>کاور اختیاری است. بعد «اعمال لیست» را بزنید و صفحه را ذخیره/آپلود کنید تا برای همه کار کند.
+    </p>
+    <textarea id="cfg" placeholder="مثال:&#10;شب آراوم | https://.../shab.mp3 | https://.../cover.jpg&#10;دلتنگی | https://.../del.mp3"></textarea>
+    <div class="row">
+      <button type="button" class="play" id="btnApply">اعمال لیست</button>
+      <button type="button" id="btnSample">نمونه آزمایشی</button>
+    </div>
+  </details>
+
+  <div class="foot">آهنگ رضا AI · RezaAI Music · استودیو رضا AI</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ========== لیست آهنگ‌های قابل اشتراک (لینک مستقیم) ==========
+   این آرایه را پر کنید؛ بعد فایل HTML را روی اینترنت بگذارید و لینکش را بفرستید.
+   برای تست محلی هم می‌توانید از «تنظیمات صاحب سایت» استفاده کنید.
+*/
+var TRACKS = [
+  // { name: 'نام آهنگ', url: 'https://....mp3', poster: 'https://....jpg' }
+];
+
+var DEFAULT_POSTER = 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&q=80';
+var current = -1;
+var filter = '';
+
+function $(id){ return document.getElementById(id); }
+
+function loadCfg(){
+  try{
+    var s = localStorage.getItem('rezaai_share_tracks');
+    if(s){
+      var arr = JSON.parse(s);
+      if(Array.isArray(arr) && arr.length) TRACKS = arr;
+    }
+  }catch(e){}
+}
+
+function saveCfg(){
+  try{ localStorage.setItem('rezaai_share_tracks', JSON.stringify(TRACKS)); }catch(e){}
+}
+
+function listData(){
+  if(!filter) return TRACKS.map(function(t,i){ return {t:t,i:i}; });
+  var q = filter.toLowerCase();
+  return TRACKS.map(function(t,i){ return {t:t,i:i}; }).filter(function(x){
+    return (x.t.name||'').toLowerCase().indexOf(q) >= 0;
+  });
+}
+
+function render(){
+  var data = listData();
+  var box = $('list');
+  if(!TRACKS.length){
+    box.innerHTML = '<div class="note">هنوز آهنگی در لیست نیست. از بخش <b>تنظیمات صاحب سایت</b> پایین صفحه، لینک مستقیم MP3 را اضافه کنید.</div>';
+    return;
+  }
+  if(!data.length){
+    box.innerHTML = '<div class="note">نتیجه‌ای برای جست‌وجو پیدا نشد.</div>';
+    return;
+  }
+  box.innerHTML = data.map(function(x){
+    var t = x.t, i = x.i;
+    var poster = t.poster || DEFAULT_POSTER;
+    return '<article class="track'+(i===current?' active':'')+'">'+
+      '<div class="poster"><img src="'+poster+'" alt=""></div>'+
+      '<div>'+
+        '<h3>'+escapeHtml(t.name||'آهنگ')+'</h3>'+
+        '<div class="sub">استودیو رضا AI</div>'+
+        '<div class="actions">'+
+          '<button type="button" class="play" data-play="'+i+'">▶ پخش</button>'+
+          '<a class="dl" data-dl style="text-decoration:none;display:inline-flex;align-items:center" href="'+encodeURI(t.url)+'" download="'+escapeAttr((t.name||'reza-ai'))+'.mp3" target="_blank" rel="noopener">'+
+            '<button type="button" class="dl">⬇ دانلود</button></a>'+
+        '</div>'+
+      '</div></article>';
+  }).join('');
+
+  box.querySelectorAll('[data-play]').forEach(function(b){
+    b.onclick = function(){ play(+b.getAttribute('data-play')); };
+  });
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function escapeAttr(s){ return escapeHtml(s).replace(/\s+/g,'_'); }
+
+function play(i){
+  var t = TRACKS[i];
+  if(!t || !t.url){ alert('لینک آهنگ موجود نیست'); return; }
+  current = i;
+  var a = $('audio');
+  a.src = t.url;
+  $('now').textContent = '▶ ' + t.name;
+  a.play().catch(function(){
+    alert('پخش خودکار ممکن است در گوشی محدود باشد؛ روی دکمه پخش خود پلیر بزنید.');
+  });
+  render();
+}
+
+$('q').oninput = function(){
+  filter = $('q').value.trim();
+  render();
+};
+
+$('btnApply').onclick = function(){
+  var lines = $('cfg').value.split(/\n+/);
+  var out = [];
+  lines.forEach(function(line){
+    line = line.trim();
+    if(!line || line.indexOf('|')<0) return;
+    var parts = line.split('|').map(function(x){ return x.trim(); });
+    if(parts.length < 2) return;
+    out.push({ name: parts[0], url: parts[1], poster: parts[2] || '' });
+  });
+  if(!out.length){ alert('هیچ خط معتبری نبود'); return; }
+  TRACKS = out;
+  saveCfg();
+  render();
+  alert(out.length + ' آهنگ اعمال شد. برای اشتراک‌گذاری، این فایل HTML را روی اینترنت آپلود کنید و لینک صفحه را بفرستید.');
+};
+
+$('btnSample').onclick = function(){
+  // لینک‌های نمونه عمومی (ممکن است بعضی‌ها محدودیت CORS/دسترسی داشته باشند)
+  $('cfg').value = [
+    'نمونه محیطی | https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3 | https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&q=80',
+    'نمونه ۲ | https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3 | https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&q=80'
+  ].join('\n');
+};
+
+loadCfg();
+render();
+})();
+</script>
+</body>
+</html>
